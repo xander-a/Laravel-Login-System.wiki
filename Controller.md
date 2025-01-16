@@ -15,13 +15,13 @@ class UserController extends Controller
     /*
     Index Page:
     - it will link you to index page or landing page
-    */   
+    */
     public function index()
     {
         $user = '';
         return view('user.index', array('user' => $user, 'title' => 'Index Page'));
     }
-    
+
     /* 
     Register Page:
     - it will redirect you to register page
@@ -46,7 +46,7 @@ class UserController extends Controller
 
         // Hash the password using bcrypt
         $validatedData['password'] = bcrypt($validatedData['password']);
-        
+
         // Flash message to show that user is registered successfully
         Session::flash('flash_message', 'User registered successfully!');
 
@@ -81,15 +81,16 @@ class UserController extends Controller
             Session::flash('flash_message', 'Invalid email or password. Try Again!');
 
             // Redirect back
-            return redirect()->back();  
-        }  
+            return redirect()->back();
+        }
     }
 
     /* 
     Logout:
     - it logouts user 
     */
-    public function logout(){
+    public function logout()
+    {
         // logout the current user
         Auth::logout();
 
@@ -99,7 +100,7 @@ class UserController extends Controller
         // Redirect to login page
         return redirect()->route('user.login');
     }
-    
+
     /**
      * Remove the specified resource from storage.
      */
